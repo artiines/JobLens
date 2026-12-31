@@ -520,8 +520,8 @@ if tab_gap.open:
                     if not avail_providers:
                         st.info(
                             "No API key detected — **Offline regex** works immediately. To enable free-tier "
-                            "**Gemini API**, copy `.env.example` to `.env` (or `.streamlit/secrets.toml.example` "
-                            "to `.streamlit/secrets.toml`) and set `GEMINI_API_KEY`.",
+                            "**Gemini API**, add `GEMINI_API_KEY` in **Streamlit Cloud → Settings → Secrets** "
+                            "(or locally in `.env` / `.streamlit/secrets.toml`).",
                             title="AI provider not configured",
                             icon=":material/key:",
                         )
@@ -552,6 +552,9 @@ if tab_gap.open:
                                 format_func=lambda p: PROVIDER_LABELS.get(p, p),
                                 key="ai_provider_choice",
                             )
+                        elif extract_mode == "AI (free API)":
+                            selected_provider = "auto"
+                            st.caption("Requires `GEMINI_API_KEY` in Secrets (or `.env`).")
                         else:
                             selected_provider = "auto"
                             st.caption("Uses deterministic word-boundary rules from `src/skill_extractor.py`.")
