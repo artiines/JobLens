@@ -1,0 +1,11 @@
+# Core runtime dependencies for JobLens
+pandas>=2.2.0
+numpy>=1.26.0
+plotly>=5.20.0
+streamlit>=1.57.0
+pyarrow>=15.0.0
+
+# Optional development & dataset tools (not required to run app.py):
+# jupyter>=1.0.0        # To run notebooks/analysis.ipynb interactively
+# pytest>=8.0.0         # Tests also run via stdlib: python -m unittest discover -s tests
+# kaggle>=1.6.0         # Optional Kaggle CLI for downloading LinkedIn 2023-2024 postings.csv

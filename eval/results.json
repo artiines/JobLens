@@ -1,0 +1,4986 @@
+{
+  "benchmark_path": "eval/benchmark.jsonl",
+  "benchmark_cases": 60,
+  "updated_at_utc": "2026-12-31T03:08:33Z",
+  "runs": {
+    "regex": {
+      "provider": "regex",
+      "model": "skill_extractor_v1",
+      "evaluated_at_utc": "2026-12-31T03:03:30Z",
+      "num_cases": 60,
+      "overall": {
+        "tp": 115,
+        "fp": 27,
+        "fn": 3,
+        "precision": 0.8099,
+        "recall": 0.9746,
+        "f1": 0.8846
+      },
+      "with_review_queue": {
+        "tp": 115,
+        "fp": 27,
+        "fn": 3,
+        "precision": 0.8099,
+        "recall": 0.9746,
+        "f1": 0.8846
+      },
+      "excluding_api_errors": {
+        "tp": 115,
+        "fp": 27,
+        "fn": 3,
+        "precision": 0.8099,
+        "recall": 0.9746,
+        "f1": 0.8846
+      },
+      "exact_match_rate": 0.7,
+      "exact_matches": 42,
+      "schema_valid_rate": 1.0,
+      "api_errors": 0,
+      "review_items_flagged": 0,
+      "unverified_evidence_downgraded": 0,
+      "latency_ms_median": 0.34,
+      "latency_ms_p95": 0.51,
+      "by_category": {
+        "alias_and_implicit": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8929,
+          "f1": 0.9434,
+          "cases": 10,
+          "exact_matches": 7
+        },
+        "mixed_and_unmapped": {
+          "tp": 19,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9048,
+          "recall": 1.0,
+          "f1": 0.95,
+          "cases": 10,
+          "exact_matches": 8
+        },
+        "negation_exclusion": {
+          "tp": 15,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.4167,
+          "recall": 1.0,
+          "f1": 0.5882,
+          "cases": 10,
+          "exact_matches": 0
+        },
+        "no_skills_or_soft": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "cases": 8,
+          "exact_matches": 7
+        },
+        "short_token_trap": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8462,
+          "recall": 1.0,
+          "f1": 0.9167,
+          "cases": 10,
+          "exact_matches": 9
+        },
+        "standard_positive": {
+          "tp": 45,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9783,
+          "recall": 1.0,
+          "f1": 0.989,
+          "cases": 12,
+          "exact_matches": 11
+        }
+      },
+      "top_false_positives": [
+        [
+          "Spark",
+          3
+        ],
+        [
+          "Excel",
+          2
+        ],
+        [
+          "SQL",
+          1
+        ],
+        [
+          "Kubernetes",
+          1
+        ],
+        [
+          "Docker",
+          1
+        ],
+        [
+          "Scala",
+          1
+        ],
+        [
+          "Java",
+          1
+        ],
+        [
+          "Hadoop",
+          1
+        ],
+        [
+          "Oracle",
+          1
+        ],
+        [
+          "Teradata",
+          1
+        ]
+      ],
+      "top_false_negatives": [
+        [
+          "Power BI",
+          1
+        ],
+        [
+          "BigQuery",
+          1
+        ],
+        [
+          "SQL",
+          1
+        ]
+      ],
+      "failure_examples": [
+        {
+          "id": "std_10",
+          "category": "standard_positive",
+          "text": "Automated financial close workbooks using VBA macros and SQL Server queries.",
+          "expected": [
+            "SQL Server",
+            "VBA"
+          ],
+          "predicted": [
+            "SQL",
+            "SQL Server",
+            "VBA"
+          ],
+          "false_positives": [
+            "SQL"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Finance analyst stack"
+        },
+        {
+          "id": "trap_02",
+          "category": "short_token_trap",
+          "text": "We value engineers who excel at cross-functional communication and spark curiosity during meetings.",
+          "expected": [],
+          "predicted": [
+            "Excel",
+            "Spark"
+          ],
+          "false_positives": [
+            "Excel",
+            "Spark"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "English verbs excel and spark are not Excel or Spark"
+        },
+        {
+          "id": "neg_01",
+          "category": "negation_exclusion",
+          "text": "We use Python and PostgreSQL daily. No Kubernetes or Docker experience required.",
+          "expected": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "predicted": [
+            "Docker",
+            "Kubernetes",
+            "PostgreSQL",
+            "Python"
+          ],
+          "false_positives": [
+            "Docker",
+            "Kubernetes"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Explicit negation: Kubernetes/Docker not required"
+        },
+        {
+          "id": "neg_02",
+          "category": "negation_exclusion",
+          "text": "Not looking for Java or Scala developers; this role focuses purely on SQL and Tableau.",
+          "expected": [
+            "SQL",
+            "Tableau"
+          ],
+          "predicted": [
+            "Java",
+            "SQL",
+            "Scala",
+            "Tableau"
+          ],
+          "false_positives": [
+            "Java",
+            "Scala"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Explicitly excluded languages"
+        },
+        {
+          "id": "neg_03",
+          "category": "negation_exclusion",
+          "text": "I know SQL and Power BI well, though I have never used Spark or Hadoop.",
+          "expected": [
+            "Power BI",
+            "SQL"
+          ],
+          "predicted": [
+            "Hadoop",
+            "Power BI",
+            "SQL",
+            "Spark"
+          ],
+          "false_positives": [
+            "Hadoop",
+            "Spark"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Candidate states lack of experience"
+        },
+        {
+          "id": "neg_04",
+          "category": "negation_exclusion",
+          "text": "We migrated away from Oracle and Teradata last year; all analytics now run on Snowflake and dbt.",
+          "expected": [
+            "Snowflake",
+            "dbt"
+          ],
+          "predicted": [
+            "Oracle",
+            "Snowflake",
+            "Teradata",
+            "dbt"
+          ],
+          "false_positives": [
+            "Oracle",
+            "Teradata"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Deprecated stack vs active stack"
+        },
+        {
+          "id": "neg_05",
+          "category": "negation_exclusion",
+          "text": "Unlike traditional roles, you won't be stuck maintaining Excel spreadsheets or VBA macros here.",
+          "expected": [],
+          "predicted": [
+            "Excel",
+            "VBA"
+          ],
+          "false_positives": [
+            "Excel",
+            "VBA"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Negated legacy tasks"
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "text": "Deep Learning and TensorFlow are not needed for this entry-level Data Analyst role; focus on Statistics and SQL.",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [
+            "Deep Learning",
+            "SQL",
+            "Statistics",
+            "TensorFlow"
+          ],
+          "false_positives": [
+            "Deep Learning",
+            "TensorFlow"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Skills explicitly ruled out"
+        },
+        {
+          "id": "neg_07",
+          "category": "negation_exclusion",
+          "text": "We don't require AWS Lambda or Redshift; GCP and BigQuery are our only cloud platforms.",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "AWS",
+            "AWS Lambda",
+            "BigQuery",
+            "GCP",
+            "Redshift"
+          ],
+          "false_positives": [
+            "AWS",
+            "AWS Lambda",
+            "Redshift"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Cloud negation"
+        },
+        {
+          "id": "neg_08",
+          "category": "negation_exclusion",
+          "text": "Replaced manual Salesforce exports with an automated Python script and SQLite database.",
+          "expected": [
+            "Python",
+            "SQLite"
+          ],
+          "predicted": [
+            "Python",
+            "SQLite",
+            "Salesforce"
+          ],
+          "false_positives": [
+            "Salesforce"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Prior mention of Salesforce is historical context, not core required stack"
+        },
+        {
+          "id": "neg_09",
+          "category": "negation_exclusion",
+          "text": "Zero prior exposure to PyTorch, Keras, or MLOps is expected for this internship.",
+          "expected": [],
+          "predicted": [
+            "Keras",
+            "MLOps",
+            "PyTorch"
+          ],
+          "false_positives": [
+            "Keras",
+            "MLOps",
+            "PyTorch"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Internship explicitly requires zero ML infra skills"
+        },
+        {
+          "id": "neg_10",
+          "category": "negation_exclusion",
+          "text": "You will build dashboards in Looker \u2014 no Tableau or Qlik license is used on this team.",
+          "expected": [
+            "Looker"
+          ],
+          "predicted": [
+            "Looker",
+            "Qlik",
+            "Tableau"
+          ],
+          "false_positives": [
+            "Qlik",
+            "Tableau"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Explicit non-use of competing BI tools"
+        },
+        {
+          "id": "alias_01",
+          "category": "alias_and_implicit",
+          "text": "Developed interactive PBI reports and DAX measures for monthly revenue tracking.",
+          "expected": [
+            "DAX",
+            "Power BI"
+          ],
+          "predicted": [
+            "DAX"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Power BI"
+          ],
+          "needs_review": [],
+          "notes": "Abbreviation PBI rarely caught by exact regex"
+        },
+        {
+          "id": "alias_03",
+          "category": "alias_and_implicit",
+          "text": "Built cloud data warehouse tables in Google Cloud Platform and BQ.",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "GCP"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "BigQuery"
+          ],
+          "needs_review": [],
+          "notes": "BQ abbreviation for BigQuery"
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "text": "Comfortable writing PostgreSQL (pg) queries, CTEs, and window functions.",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "SQL"
+          ],
+          "needs_review": [],
+          "notes": "Implies SQL alongside PostgreSQL"
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "text": "Replaced Airflow with Dagster and Prefect while keeping Python and Docker unchanged.",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Airflow",
+            "Docker",
+            "Python"
+          ],
+          "false_positives": [
+            "Airflow"
+          ],
+          "false_negatives": [],
+          "needs_review": [],
+          "notes": "Deprecated Airflow + unmapped orchestrators"
+        }
+      ],
+      "per_case": [
+        {
+          "id": "std_01",
+          "category": "standard_positive",
+          "expected": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "predicted": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.44,
+          "warnings": []
+        },
+        {
+          "id": "std_02",
+          "category": "standard_positive",
+          "expected": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "predicted": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.4,
+          "warnings": []
+        },
+        {
+          "id": "std_03",
+          "category": "standard_positive",
+          "expected": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "predicted": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "std_04",
+          "category": "standard_positive",
+          "expected": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "predicted": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.37,
+          "warnings": []
+        },
+        {
+          "id": "std_05",
+          "category": "standard_positive",
+          "expected": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "std_06",
+          "category": "standard_positive",
+          "expected": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "std_07",
+          "category": "standard_positive",
+          "expected": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "predicted": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "std_08",
+          "category": "standard_positive",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "predicted": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "std_09",
+          "category": "standard_positive",
+          "expected": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "predicted": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "std_10",
+          "category": "standard_positive",
+          "expected": [
+            "SQL Server",
+            "VBA"
+          ],
+          "predicted": [
+            "SQL",
+            "SQL Server",
+            "VBA"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "SQL"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.3,
+          "warnings": []
+        },
+        {
+          "id": "std_11",
+          "category": "standard_positive",
+          "expected": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "predicted": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "std_12",
+          "category": "standard_positive",
+          "expected": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "trap_01",
+          "category": "short_token_trap",
+          "expected": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "predicted": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "trap_02",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [
+            "Excel",
+            "Spark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Excel",
+            "Spark"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.37,
+          "warnings": []
+        },
+        {
+          "id": "trap_03",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.31,
+          "warnings": []
+        },
+        {
+          "id": "trap_04",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "trap_05",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "trap_06",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "trap_07",
+          "category": "short_token_trap",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "trap_08",
+          "category": "short_token_trap",
+          "expected": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "predicted": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.64,
+          "warnings": []
+        },
+        {
+          "id": "trap_09",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.72,
+          "warnings": []
+        },
+        {
+          "id": "trap_10",
+          "category": "short_token_trap",
+          "expected": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "predicted": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.63,
+          "warnings": []
+        },
+        {
+          "id": "neg_01",
+          "category": "negation_exclusion",
+          "expected": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "predicted": [
+            "Docker",
+            "Kubernetes",
+            "PostgreSQL",
+            "Python"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Docker",
+            "Kubernetes"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "neg_02",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Tableau"
+          ],
+          "predicted": [
+            "Java",
+            "SQL",
+            "Scala",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Java",
+            "Scala"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "neg_03",
+          "category": "negation_exclusion",
+          "expected": [
+            "Power BI",
+            "SQL"
+          ],
+          "predicted": [
+            "Hadoop",
+            "Power BI",
+            "SQL",
+            "Spark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Hadoop",
+            "Spark"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.3,
+          "warnings": []
+        },
+        {
+          "id": "neg_04",
+          "category": "negation_exclusion",
+          "expected": [
+            "Snowflake",
+            "dbt"
+          ],
+          "predicted": [
+            "Oracle",
+            "Snowflake",
+            "Teradata",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Oracle",
+            "Teradata"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.38,
+          "warnings": []
+        },
+        {
+          "id": "neg_05",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [
+            "Excel",
+            "VBA"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Excel",
+            "VBA"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [
+            "Deep Learning",
+            "SQL",
+            "Statistics",
+            "TensorFlow"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Deep Learning",
+            "TensorFlow"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.42,
+          "warnings": []
+        },
+        {
+          "id": "neg_07",
+          "category": "negation_exclusion",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "AWS",
+            "AWS Lambda",
+            "BigQuery",
+            "GCP",
+            "Redshift"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "AWS",
+            "AWS Lambda",
+            "Redshift"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "neg_08",
+          "category": "negation_exclusion",
+          "expected": [
+            "Python",
+            "SQLite"
+          ],
+          "predicted": [
+            "Python",
+            "SQLite",
+            "Salesforce"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Salesforce"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.33,
+          "warnings": []
+        },
+        {
+          "id": "neg_09",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [
+            "Keras",
+            "MLOps",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Keras",
+            "MLOps",
+            "PyTorch"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "neg_10",
+          "category": "negation_exclusion",
+          "expected": [
+            "Looker"
+          ],
+          "predicted": [
+            "Looker",
+            "Qlik",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Qlik",
+            "Tableau"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.41,
+          "warnings": []
+        },
+        {
+          "id": "alias_01",
+          "category": "alias_and_implicit",
+          "expected": [
+            "DAX",
+            "Power BI"
+          ],
+          "predicted": [
+            "DAX"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Power BI"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "alias_02",
+          "category": "alias_and_implicit",
+          "expected": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "predicted": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "alias_03",
+          "category": "alias_and_implicit",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "GCP"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "BigQuery"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.27,
+          "warnings": []
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.29,
+          "warnings": []
+        },
+        {
+          "id": "alias_05",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "predicted": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "alias_06",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "predicted": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.31,
+          "warnings": []
+        },
+        {
+          "id": "alias_07",
+          "category": "alias_and_implicit",
+          "expected": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "predicted": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "alias_08",
+          "category": "alias_and_implicit",
+          "expected": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "predicted": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.3,
+          "warnings": []
+        },
+        {
+          "id": "alias_09",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "predicted": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "alias_10",
+          "category": "alias_and_implicit",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "predicted": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "mix_01",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "mix_02",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "predicted": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Airflow",
+            "Docker",
+            "Python"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Airflow"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "mix_04",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "REST APIs",
+            "Rust"
+          ],
+          "predicted": [
+            "Python",
+            "REST APIs",
+            "Rust"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Python"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.34,
+          "warnings": []
+        },
+        {
+          "id": "mix_05",
+          "category": "mixed_and_unmapped",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "mix_06",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Deep Learning",
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Deep Learning",
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "mix_07",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Python",
+            "SQL"
+          ],
+          "predicted": [
+            "Python",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.28,
+          "warnings": []
+        },
+        {
+          "id": "mix_08",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "mix_09",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "predicted": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.32,
+          "warnings": []
+        },
+        {
+          "id": "mix_10",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "predicted": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.3,
+          "warnings": []
+        },
+        {
+          "id": "soft_01",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.38,
+          "warnings": []
+        },
+        {
+          "id": "soft_02",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.36,
+          "warnings": []
+        },
+        {
+          "id": "soft_03",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.37,
+          "warnings": []
+        },
+        {
+          "id": "soft_04",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "soft_05",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "soft_06",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [
+            "Spark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [
+            "Spark"
+          ],
+          "fn": [],
+          "exact_match": false,
+          "latency_ms": 0.37,
+          "warnings": []
+        },
+        {
+          "id": "soft_07",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.35,
+          "warnings": []
+        },
+        {
+          "id": "soft_08",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.5,
+          "warnings": []
+        }
+      ]
+    },
+    "gemini_no_retry": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "evaluated_at_utc": "2026-12-31T03:03:05Z",
+      "num_cases": 60,
+      "overall": {
+        "tp": 84,
+        "fp": 0,
+        "fn": 34,
+        "precision": 1.0,
+        "recall": 0.7119,
+        "f1": 0.8317
+      },
+      "exact_match_rate": 0.6833,
+      "exact_matches": 41,
+      "schema_valid_rate": 0.9,
+      "api_errors": 6,
+      "review_items_flagged": 13,
+      "unverified_evidence_downgraded": 0,
+      "latency_ms_median": 4024.6,
+      "latency_ms_p95": 10582.97,
+      "by_category": {
+        "alias_and_implicit": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333,
+          "cases": 10,
+          "exact_matches": 3
+        },
+        "mixed_and_unmapped": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.6842,
+          "f1": 0.8125,
+          "cases": 10,
+          "exact_matches": 6
+        },
+        "negation_exclusion": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1": 0.9286,
+          "cases": 10,
+          "exact_matches": 9
+        },
+        "no_skills_or_soft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "cases": 8,
+          "exact_matches": 8
+        },
+        "short_token_trap": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.4545,
+          "f1": 0.625,
+          "cases": 10,
+          "exact_matches": 8
+        },
+        "standard_positive": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.7333,
+          "f1": 0.8462,
+          "cases": 12,
+          "exact_matches": 7
+        }
+      },
+      "top_false_positives": [],
+      "top_false_negatives": [
+        [
+          "SQL",
+          4
+        ],
+        [
+          "Git",
+          2
+        ],
+        [
+          "Statistics",
+          2
+        ],
+        [
+          "AWS",
+          2
+        ],
+        [
+          "CI/CD",
+          1
+        ],
+        [
+          "Data Modeling",
+          1
+        ],
+        [
+          "PostgreSQL",
+          1
+        ],
+        [
+          "BigQuery",
+          1
+        ],
+        [
+          "Cognos",
+          1
+        ],
+        [
+          "SSRS",
+          1
+        ]
+      ],
+      "failure_examples": [
+        {
+          "id": "std_04",
+          "category": "standard_positive",
+          "text": "Deployed REST APIs with FastAPI inside Docker containers on Kubernetes (k8s) via GitHub Actions.",
+          "expected": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "predicted": [
+            "Docker",
+            "FastAPI",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "CI/CD",
+            "Git"
+          ],
+          "needs_review": [
+            "CI/CD"
+          ],
+          "notes": "Alias k8s and GitHub Actions"
+        },
+        {
+          "id": "std_05",
+          "category": "standard_positive",
+          "text": "Proficient in Postgres, T-SQL, and Google BigQuery for analytical data modeling.",
+          "expected": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [],
+          "false_positives": [],
+          "false_negatives": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "needs_review": [],
+          "notes": "SQL dialect and warehouse aliases"
+        },
+        {
+          "id": "std_07",
+          "category": "standard_positive",
+          "text": "Designed A/B testing frameworks and statistical analysis scripts in RStudio using ggplot2.",
+          "expected": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "predicted": [
+            "A/B Testing",
+            "R"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Statistics"
+          ],
+          "needs_review": [],
+          "notes": "R detected via RStudio/ggplot2"
+        },
+        {
+          "id": "std_08",
+          "category": "standard_positive",
+          "text": "Migrated reporting from Cognos and SSRS to Looker Studio backed by dbt and AWS S3.",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "predicted": [
+            "AWS S3",
+            "dbt"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "AWS",
+            "Cognos",
+            "Looker",
+            "SSRS"
+          ],
+          "needs_review": [
+            "Cognos",
+            "Looker",
+            "SSRS"
+          ],
+          "notes": "Legacy to modern BI migration"
+        },
+        {
+          "id": "std_12",
+          "category": "standard_positive",
+          "text": "Built interactive Plotly dashboards served through Streamlit and version-controlled in GitLab.",
+          "expected": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Git"
+          ],
+          "needs_review": [
+            "Git"
+          ],
+          "notes": "Python dashboarding + GitLab alias"
+        },
+        {
+          "id": "trap_01",
+          "category": "short_token_trap",
+          "text": "Senior frontend engineer fluent in JavaScript and TypeScript with strong CSS layout skills.",
+          "expected": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "predicted": [],
+          "false_positives": [],
+          "false_negatives": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "notes": "Must not match Java from JavaScript"
+        },
+        {
+          "id": "trap_08",
+          "category": "short_token_trap",
+          "text": "JavaScript developer transitioning into data analytics by learning SQL and Python/R.",
+          "expected": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "predicted": [
+            "JavaScript"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "needs_review": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "notes": "Both JavaScript and Python/R, still not Java"
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "text": "Deep Learning and TensorFlow are not needed for this entry-level Data Analyst role; focus on Statistics and SQL.",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [],
+          "false_positives": [],
+          "false_negatives": [
+            "SQL",
+            "Statistics"
+          ],
+          "needs_review": [],
+          "notes": "Skills explicitly ruled out"
+        },
+        {
+          "id": "alias_01",
+          "category": "alias_and_implicit",
+          "text": "Developed interactive PBI reports and DAX measures for monthly revenue tracking.",
+          "expected": [
+            "DAX",
+            "Power BI"
+          ],
+          "predicted": [
+            "DAX"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Power BI"
+          ],
+          "needs_review": [],
+          "notes": "Abbreviation PBI rarely caught by exact regex"
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "text": "Comfortable writing PostgreSQL (pg) queries, CTEs, and window functions.",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "SQL"
+          ],
+          "needs_review": [],
+          "notes": "Implies SQL alongside PostgreSQL"
+        },
+        {
+          "id": "alias_05",
+          "category": "alias_and_implicit",
+          "text": "Designed end-to-end ELT pipelines feeding Azure Data Factory and Azure Synapse Analytics.",
+          "expected": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "predicted": [
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Azure"
+          ],
+          "needs_review": [],
+          "notes": "ELT maps to ETL; Azure services imply Azure"
+        },
+        {
+          "id": "alias_06",
+          "category": "alias_and_implicit",
+          "text": "Managed Linux shell scripting via Bash and automated deployments using Terraform.",
+          "expected": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "predicted": [
+            "Bash / Shell",
+            "Terraform"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Linux"
+          ],
+          "needs_review": [],
+          "notes": "Shell scripting combo"
+        },
+        {
+          "id": "alias_07",
+          "category": "alias_and_implicit",
+          "text": "Built generative AI prototypes with LangChain and evaluated LLM outputs against a gold set.",
+          "expected": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "predicted": [
+            "LangChain"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "LLMs / GenAI"
+          ],
+          "needs_review": [
+            "LLMs / GenAI"
+          ],
+          "notes": "Both generative AI and LLM map to LLMs / GenAI"
+        },
+        {
+          "id": "alias_08",
+          "category": "alias_and_implicit",
+          "text": "Experienced with SPSS, SQL, and MS Word for public health survey reporting.",
+          "expected": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "SPSS",
+            "Word"
+          ],
+          "needs_review": [
+            "SPSS",
+            "Word"
+          ],
+          "notes": "Explicit MS Word"
+        },
+        {
+          "id": "alias_10",
+          "category": "alias_and_implicit",
+          "text": "Familiar with Amazon Web Services S3, DynamoDB, and SageMaker for model hosting.",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "predicted": [
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "AWS"
+          ],
+          "needs_review": [],
+          "notes": "Long-form Amazon Web Services S3"
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "text": "Replaced Airflow with Dagster and Prefect while keeping Python and Docker unchanged.",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Python"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Docker"
+          ],
+          "needs_review": [],
+          "notes": "Deprecated Airflow + unmapped orchestrators"
+        }
+      ],
+      "per_case": [
+        {
+          "id": "std_01",
+          "category": "standard_positive",
+          "expected": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "predicted": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1215.9,
+          "warnings": []
+        },
+        {
+          "id": "std_02",
+          "category": "standard_positive",
+          "expected": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "predicted": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1245.4,
+          "warnings": []
+        },
+        {
+          "id": "std_03",
+          "category": "standard_positive",
+          "expected": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "predicted": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1142.1,
+          "warnings": []
+        },
+        {
+          "id": "std_04",
+          "category": "standard_positive",
+          "expected": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "predicted": [
+            "Docker",
+            "FastAPI",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "needs_review": [
+            "CI/CD"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "CI/CD",
+            "Git"
+          ],
+          "exact_match": false,
+          "latency_ms": 6226.8,
+          "warnings": []
+        },
+        {
+          "id": "std_05",
+          "category": "standard_positive",
+          "expected": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Provider returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+          ]
+        },
+        {
+          "id": "std_06",
+          "category": "standard_positive",
+          "expected": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 964.2,
+          "warnings": []
+        },
+        {
+          "id": "std_07",
+          "category": "standard_positive",
+          "expected": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "predicted": [
+            "A/B Testing",
+            "R"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "ggplot2"
+          ],
+          "fp": [],
+          "fn": [
+            "Statistics"
+          ],
+          "exact_match": false,
+          "latency_ms": 7250.8,
+          "warnings": []
+        },
+        {
+          "id": "std_08",
+          "category": "standard_positive",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "predicted": [
+            "AWS S3",
+            "dbt"
+          ],
+          "needs_review": [
+            "Cognos",
+            "Looker",
+            "SSRS"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "AWS",
+            "Cognos",
+            "Looker",
+            "SSRS"
+          ],
+          "exact_match": false,
+          "latency_ms": 6195.3,
+          "warnings": []
+        },
+        {
+          "id": "std_09",
+          "category": "standard_positive",
+          "expected": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "predicted": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 5971.2,
+          "warnings": []
+        },
+        {
+          "id": "std_10",
+          "category": "standard_positive",
+          "expected": [
+            "SQL Server",
+            "VBA"
+          ],
+          "predicted": [
+            "SQL Server",
+            "VBA"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1033.4,
+          "warnings": []
+        },
+        {
+          "id": "std_11",
+          "category": "standard_positive",
+          "expected": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "predicted": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 5868.7,
+          "warnings": []
+        },
+        {
+          "id": "std_12",
+          "category": "standard_positive",
+          "expected": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [
+            "Git"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Git"
+          ],
+          "exact_match": false,
+          "latency_ms": 1174.5,
+          "warnings": []
+        },
+        {
+          "id": "trap_01",
+          "category": "short_token_trap",
+          "expected": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Provider returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+          ]
+        },
+        {
+          "id": "trap_02",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 729.6,
+          "warnings": []
+        },
+        {
+          "id": "trap_03",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4722.9,
+          "warnings": []
+        },
+        {
+          "id": "trap_04",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 830.1,
+          "warnings": []
+        },
+        {
+          "id": "trap_05",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1192.0,
+          "warnings": []
+        },
+        {
+          "id": "trap_06",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [
+            "React"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 6376.0,
+          "warnings": []
+        },
+        {
+          "id": "trap_07",
+          "category": "short_token_trap",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Google Slides"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 892.2,
+          "warnings": []
+        },
+        {
+          "id": "trap_08",
+          "category": "short_token_trap",
+          "expected": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "predicted": [
+            "JavaScript"
+          ],
+          "needs_review": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 1264.0,
+          "warnings": []
+        },
+        {
+          "id": "trap_09",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [
+            "Word"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 814.1,
+          "warnings": []
+        },
+        {
+          "id": "trap_10",
+          "category": "short_token_trap",
+          "expected": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "predicted": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 8638.4,
+          "warnings": []
+        },
+        {
+          "id": "neg_01",
+          "category": "negation_exclusion",
+          "expected": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "predicted": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 7792.4,
+          "warnings": []
+        },
+        {
+          "id": "neg_02",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Tableau"
+          ],
+          "predicted": [
+            "SQL",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4803.1,
+          "warnings": []
+        },
+        {
+          "id": "neg_03",
+          "category": "negation_exclusion",
+          "expected": [
+            "Power BI",
+            "SQL"
+          ],
+          "predicted": [
+            "Power BI",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4444.6,
+          "warnings": []
+        },
+        {
+          "id": "neg_04",
+          "category": "negation_exclusion",
+          "expected": [
+            "Snowflake",
+            "dbt"
+          ],
+          "predicted": [
+            "Snowflake",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3930.7,
+          "warnings": []
+        },
+        {
+          "id": "neg_05",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 782.6,
+          "warnings": []
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SQL",
+            "Statistics"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Rate limit hit (HTTP 429). Wait a moment and retry, or switch models."
+          ]
+        },
+        {
+          "id": "neg_07",
+          "category": "negation_exclusion",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "BigQuery",
+            "GCP"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 9483.0,
+          "warnings": []
+        },
+        {
+          "id": "neg_08",
+          "category": "negation_exclusion",
+          "expected": [
+            "Python",
+            "SQLite"
+          ],
+          "predicted": [
+            "Python",
+            "SQLite"
+          ],
+          "needs_review": [
+            "Salesforce"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1037.0,
+          "warnings": []
+        },
+        {
+          "id": "neg_09",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 838.9,
+          "warnings": []
+        },
+        {
+          "id": "neg_10",
+          "category": "negation_exclusion",
+          "expected": [
+            "Looker"
+          ],
+          "predicted": [
+            "Looker"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3416.7,
+          "warnings": []
+        },
+        {
+          "id": "alias_01",
+          "category": "alias_and_implicit",
+          "expected": [
+            "DAX",
+            "Power BI"
+          ],
+          "predicted": [
+            "DAX"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "PBI"
+          ],
+          "fp": [],
+          "fn": [
+            "Power BI"
+          ],
+          "exact_match": false,
+          "latency_ms": 7883.2,
+          "warnings": []
+        },
+        {
+          "id": "alias_02",
+          "category": "alias_and_implicit",
+          "expected": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "predicted": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1011.9,
+          "warnings": []
+        },
+        {
+          "id": "alias_03",
+          "category": "alias_and_implicit",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "BigQuery",
+            "GCP"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 5983.9,
+          "warnings": []
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 8641.0,
+          "warnings": []
+        },
+        {
+          "id": "alias_05",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "predicted": [
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Azure"
+          ],
+          "exact_match": false,
+          "latency_ms": 1219.5,
+          "warnings": []
+        },
+        {
+          "id": "alias_06",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "predicted": [
+            "Bash / Shell",
+            "Terraform"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Linux"
+          ],
+          "exact_match": false,
+          "latency_ms": 1241.2,
+          "warnings": []
+        },
+        {
+          "id": "alias_07",
+          "category": "alias_and_implicit",
+          "expected": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "predicted": [
+            "LangChain"
+          ],
+          "needs_review": [
+            "LLMs / GenAI"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "LLMs / GenAI"
+          ],
+          "exact_match": false,
+          "latency_ms": 929.1,
+          "warnings": []
+        },
+        {
+          "id": "alias_08",
+          "category": "alias_and_implicit",
+          "expected": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "needs_review": [
+            "SPSS",
+            "Word"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SPSS",
+            "Word"
+          ],
+          "exact_match": false,
+          "latency_ms": 1753.9,
+          "warnings": []
+        },
+        {
+          "id": "alias_09",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "predicted": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 10830.3,
+          "warnings": []
+        },
+        {
+          "id": "alias_10",
+          "category": "alias_and_implicit",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "predicted": [
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "AWS"
+          ],
+          "exact_match": false,
+          "latency_ms": 7085.2,
+          "warnings": []
+        },
+        {
+          "id": "mix_01",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Polars",
+            "DuckDB"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 11136.2,
+          "warnings": []
+        },
+        {
+          "id": "mix_02",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "predicted": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Airbyte",
+            "Supabase",
+            "Metabase"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1193.1,
+          "warnings": []
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Python"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Dagster",
+            "Prefect"
+          ],
+          "fp": [],
+          "fn": [
+            "Docker"
+          ],
+          "exact_match": false,
+          "latency_ms": 9774.2,
+          "warnings": []
+        },
+        {
+          "id": "mix_04",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "REST APIs",
+            "Rust"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "REST APIs",
+            "Rust"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Provider returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+          ]
+        },
+        {
+          "id": "mix_05",
+          "category": "mixed_and_unmapped",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [
+            "PyMC",
+            "ArviZ",
+            "Jupyter"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4868.8,
+          "warnings": []
+        },
+        {
+          "id": "mix_06",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Deep Learning",
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Weights & Biases"
+          ],
+          "fp": [],
+          "fn": [
+            "Deep Learning"
+          ],
+          "exact_match": false,
+          "latency_ms": 4593.1,
+          "warnings": []
+        },
+        {
+          "id": "mix_07",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Python",
+            "SQL"
+          ],
+          "predicted": [
+            "Python",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "QGIS",
+            "GeoPandas"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1063.3,
+          "warnings": []
+        },
+        {
+          "id": "mix_08",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "HubSpot",
+            "Raiser's Edge"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 6471.0,
+          "warnings": []
+        },
+        {
+          "id": "mix_09",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "predicted": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Next.js"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 11359.3,
+          "warnings": []
+        },
+        {
+          "id": "mix_10",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Provider returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+          ]
+        },
+        {
+          "id": "soft_01",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 10449.8,
+          "warnings": []
+        },
+        {
+          "id": "soft_02",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4975.8,
+          "warnings": []
+        },
+        {
+          "id": "soft_03",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 6327.7,
+          "warnings": []
+        },
+        {
+          "id": "soft_04",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 845.2,
+          "warnings": []
+        },
+        {
+          "id": "soft_05",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Provider returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+          ]
+        },
+        {
+          "id": "soft_06",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 796.7,
+          "warnings": []
+        },
+        {
+          "id": "soft_07",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4118.5,
+          "warnings": []
+        },
+        {
+          "id": "soft_08",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 778.5,
+          "warnings": []
+        }
+      ]
+    },
+    "gemini": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "evaluated_at_utc": "2026-12-31T03:08:33Z",
+      "num_cases": 60,
+      "overall": {
+        "tp": 92,
+        "fp": 0,
+        "fn": 26,
+        "precision": 1.0,
+        "recall": 0.7797,
+        "f1": 0.8762
+      },
+      "with_review_queue": {
+        "tp": 107,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.9817,
+        "recall": 0.9068,
+        "f1": 0.9427
+      },
+      "excluding_api_errors": {
+        "tp": 92,
+        "fp": 0,
+        "fn": 20,
+        "precision": 1.0,
+        "recall": 0.8214,
+        "f1": 0.902
+      },
+      "exact_match_rate": 0.75,
+      "exact_matches": 45,
+      "schema_valid_rate": 0.9833,
+      "api_errors": 1,
+      "review_items_flagged": 17,
+      "unverified_evidence_downgraded": 2,
+      "latency_ms_median": 2846.9,
+      "latency_ms_p95": 9975.84,
+      "by_category": {
+        "alias_and_implicit": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "cases": 10,
+          "exact_matches": 5
+        },
+        "mixed_and_unmapped": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8421,
+          "f1": 0.9143,
+          "cases": 10,
+          "exact_matches": 7
+        },
+        "negation_exclusion": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "cases": 10,
+          "exact_matches": 9
+        },
+        "no_skills_or_soft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "cases": 8,
+          "exact_matches": 8
+        },
+        "short_token_trap": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7273,
+          "f1": 0.8421,
+          "cases": 10,
+          "exact_matches": 9
+        },
+        "standard_positive": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 13,
+          "precision": 1.0,
+          "recall": 0.7111,
+          "f1": 0.8312,
+          "cases": 12,
+          "exact_matches": 7
+        }
+      },
+      "top_false_positives": [],
+      "top_false_negatives": [
+        [
+          "SQL",
+          3
+        ],
+        [
+          "Git",
+          2
+        ],
+        [
+          "Statistics",
+          2
+        ],
+        [
+          "AWS",
+          2
+        ],
+        [
+          "CI/CD",
+          1
+        ],
+        [
+          "PostgreSQL",
+          1
+        ],
+        [
+          "Data Modeling",
+          1
+        ],
+        [
+          "AWS S3",
+          1
+        ],
+        [
+          "SSRS",
+          1
+        ],
+        [
+          "dbt",
+          1
+        ]
+      ],
+      "failure_examples": [
+        {
+          "id": "std_04",
+          "category": "standard_positive",
+          "text": "Deployed REST APIs with FastAPI inside Docker containers on Kubernetes (k8s) via GitHub Actions.",
+          "expected": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "predicted": [
+            "Docker",
+            "FastAPI",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "CI/CD",
+            "Git"
+          ],
+          "needs_review": [
+            "CI/CD"
+          ],
+          "notes": "Alias k8s and GitHub Actions"
+        },
+        {
+          "id": "std_05",
+          "category": "standard_positive",
+          "text": "Proficient in Postgres, T-SQL, and Google BigQuery for analytical data modeling.",
+          "expected": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "BigQuery"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "needs_review": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "notes": "SQL dialect and warehouse aliases"
+        },
+        {
+          "id": "std_07",
+          "category": "standard_positive",
+          "text": "Designed A/B testing frameworks and statistical analysis scripts in RStudio using ggplot2.",
+          "expected": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "predicted": [
+            "A/B Testing",
+            "R"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Statistics"
+          ],
+          "needs_review": [
+            "Statistics"
+          ],
+          "notes": "R detected via RStudio/ggplot2"
+        },
+        {
+          "id": "std_08",
+          "category": "standard_positive",
+          "text": "Migrated reporting from Cognos and SSRS to Looker Studio backed by dbt and AWS S3.",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "predicted": [],
+          "false_positives": [],
+          "false_negatives": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "needs_review": [],
+          "notes": "Legacy to modern BI migration"
+        },
+        {
+          "id": "std_12",
+          "category": "standard_positive",
+          "text": "Built interactive Plotly dashboards served through Streamlit and version-controlled in GitLab.",
+          "expected": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Git"
+          ],
+          "needs_review": [
+            "Git"
+          ],
+          "notes": "Python dashboarding + GitLab alias"
+        },
+        {
+          "id": "trap_08",
+          "category": "short_token_trap",
+          "text": "JavaScript developer transitioning into data analytics by learning SQL and Python/R.",
+          "expected": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "predicted": [
+            "JavaScript"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "needs_review": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "notes": "Both JavaScript and Python/R, still not Java"
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "text": "Deep Learning and TensorFlow are not needed for this entry-level Data Analyst role; focus on Statistics and SQL.",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Statistics"
+          ],
+          "needs_review": [
+            "Statistics"
+          ],
+          "notes": "Skills explicitly ruled out"
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "text": "Comfortable writing PostgreSQL (pg) queries, CTEs, and window functions.",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "SQL"
+          ],
+          "needs_review": [],
+          "notes": "Implies SQL alongside PostgreSQL"
+        },
+        {
+          "id": "alias_05",
+          "category": "alias_and_implicit",
+          "text": "Designed end-to-end ELT pipelines feeding Azure Data Factory and Azure Synapse Analytics.",
+          "expected": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "predicted": [
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Azure"
+          ],
+          "needs_review": [],
+          "notes": "ELT maps to ETL; Azure services imply Azure"
+        },
+        {
+          "id": "alias_07",
+          "category": "alias_and_implicit",
+          "text": "Built generative AI prototypes with LangChain and evaluated LLM outputs against a gold set.",
+          "expected": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "predicted": [
+            "LangChain"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "LLMs / GenAI"
+          ],
+          "needs_review": [
+            "LLMs / GenAI"
+          ],
+          "notes": "Both generative AI and LLM map to LLMs / GenAI"
+        },
+        {
+          "id": "alias_08",
+          "category": "alias_and_implicit",
+          "text": "Experienced with SPSS, SQL, and MS Word for public health survey reporting.",
+          "expected": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "SPSS",
+            "Word"
+          ],
+          "needs_review": [
+            "SPSS",
+            "Word"
+          ],
+          "notes": "Explicit MS Word"
+        },
+        {
+          "id": "alias_10",
+          "category": "alias_and_implicit",
+          "text": "Familiar with Amazon Web Services S3, DynamoDB, and SageMaker for model hosting.",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "predicted": [
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "AWS"
+          ],
+          "needs_review": [],
+          "notes": "Long-form Amazon Web Services S3"
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "text": "Replaced Airflow with Dagster and Prefect while keeping Python and Docker unchanged.",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Python"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Docker"
+          ],
+          "needs_review": [
+            "Docker"
+          ],
+          "notes": "Deprecated Airflow + unmapped orchestrators"
+        },
+        {
+          "id": "mix_04",
+          "category": "mixed_and_unmapped",
+          "text": "Built a Rust REST API with Axum and SQLx to profile CSV files without Python overhead.",
+          "expected": [
+            "REST APIs",
+            "Rust"
+          ],
+          "predicted": [
+            "Rust"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "REST APIs"
+          ],
+          "needs_review": [
+            "REST APIs"
+          ],
+          "notes": "Negated Python + Rust frameworks"
+        },
+        {
+          "id": "mix_10",
+          "category": "mixed_and_unmapped",
+          "text": "Built survey reports in Apache Superset and Google Sheets backed by MySQL.",
+          "expected": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "predicted": [
+            "MySQL"
+          ],
+          "false_positives": [],
+          "false_negatives": [
+            "Google Sheets"
+          ],
+          "needs_review": [
+            "Google Sheets"
+          ],
+          "notes": "Open-source BI tool unmapped"
+        }
+      ],
+      "per_case": [
+        {
+          "id": "std_01",
+          "category": "standard_positive",
+          "expected": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "predicted": [
+            "Airflow",
+            "ETL",
+            "Python",
+            "SQL",
+            "Snowflake"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 9586.3,
+          "warnings": []
+        },
+        {
+          "id": "std_02",
+          "category": "standard_positive",
+          "expected": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "predicted": [
+            "Excel",
+            "Power BI",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3178.5,
+          "warnings": []
+        },
+        {
+          "id": "std_03",
+          "category": "standard_positive",
+          "expected": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "predicted": [
+            "MLflow",
+            "Pandas",
+            "XGBoost",
+            "scikit-learn"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2655.8,
+          "warnings": []
+        },
+        {
+          "id": "std_04",
+          "category": "standard_positive",
+          "expected": [
+            "CI/CD",
+            "Docker",
+            "FastAPI",
+            "Git",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "predicted": [
+            "Docker",
+            "FastAPI",
+            "Kubernetes",
+            "REST APIs"
+          ],
+          "needs_review": [
+            "CI/CD"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "CI/CD",
+            "Git"
+          ],
+          "exact_match": false,
+          "latency_ms": 3133.0,
+          "warnings": []
+        },
+        {
+          "id": "std_05",
+          "category": "standard_positive",
+          "expected": [
+            "BigQuery",
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "BigQuery"
+          ],
+          "needs_review": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Data Modeling",
+            "PostgreSQL",
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 2865.5,
+          "warnings": []
+        },
+        {
+          "id": "std_06",
+          "category": "standard_positive",
+          "expected": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Hugging Face",
+            "NLP",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2556.6,
+          "warnings": []
+        },
+        {
+          "id": "std_07",
+          "category": "standard_positive",
+          "expected": [
+            "A/B Testing",
+            "R",
+            "Statistics"
+          ],
+          "predicted": [
+            "A/B Testing",
+            "R"
+          ],
+          "needs_review": [
+            "Statistics"
+          ],
+          "unmapped": [
+            "ggplot2"
+          ],
+          "fp": [],
+          "fn": [
+            "Statistics"
+          ],
+          "exact_match": false,
+          "latency_ms": 1251.7,
+          "warnings": []
+        },
+        {
+          "id": "std_08",
+          "category": "standard_positive",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "AWS",
+            "AWS S3",
+            "Cognos",
+            "Looker",
+            "SSRS",
+            "dbt"
+          ],
+          "exact_match": false,
+          "latency_ms": 0.0,
+          "warnings": [
+            "Authentication failed (HTTP 401). Verify your API key in .env or .streamlit/secrets.toml."
+          ]
+        },
+        {
+          "id": "std_09",
+          "category": "standard_positive",
+          "expected": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "predicted": [
+            "C#",
+            "C++",
+            "Go"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1389.6,
+          "warnings": []
+        },
+        {
+          "id": "std_10",
+          "category": "standard_positive",
+          "expected": [
+            "SQL Server",
+            "VBA"
+          ],
+          "predicted": [
+            "SQL Server",
+            "VBA"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4232.7,
+          "warnings": []
+        },
+        {
+          "id": "std_11",
+          "category": "standard_positive",
+          "expected": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "predicted": [
+            "Databricks",
+            "Kafka",
+            "PySpark"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 9933.1,
+          "warnings": []
+        },
+        {
+          "id": "std_12",
+          "category": "standard_positive",
+          "expected": [
+            "Git",
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [
+            "Git"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Git"
+          ],
+          "exact_match": false,
+          "latency_ms": 1104.3,
+          "warnings": []
+        },
+        {
+          "id": "trap_01",
+          "category": "short_token_trap",
+          "expected": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "predicted": [
+            "CSS",
+            "JavaScript",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1329.6,
+          "warnings": []
+        },
+        {
+          "id": "trap_02",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3002.8,
+          "warnings": []
+        },
+        {
+          "id": "trap_03",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 7360.9,
+          "warnings": []
+        },
+        {
+          "id": "trap_04",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 5075.9,
+          "warnings": []
+        },
+        {
+          "id": "trap_05",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 704.6,
+          "warnings": []
+        },
+        {
+          "id": "trap_06",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [
+            "React"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 859.3,
+          "warnings": []
+        },
+        {
+          "id": "trap_07",
+          "category": "short_token_trap",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 964.4,
+          "warnings": []
+        },
+        {
+          "id": "trap_08",
+          "category": "short_token_trap",
+          "expected": [
+            "JavaScript",
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "predicted": [
+            "JavaScript"
+          ],
+          "needs_review": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Python",
+            "R",
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 3455.7,
+          "warnings": [
+            "Unverified quote for 'Python' moved to human review.",
+            "Unverified quote for 'R' moved to human review."
+          ]
+        },
+        {
+          "id": "trap_09",
+          "category": "short_token_trap",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [
+            "Word"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3638.5,
+          "warnings": []
+        },
+        {
+          "id": "trap_10",
+          "category": "short_token_trap",
+          "expected": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "predicted": [
+            "Confluence",
+            "Jira",
+            "Teams"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 7480.4,
+          "warnings": []
+        },
+        {
+          "id": "neg_01",
+          "category": "negation_exclusion",
+          "expected": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "predicted": [
+            "PostgreSQL",
+            "Python"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2137.5,
+          "warnings": []
+        },
+        {
+          "id": "neg_02",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Tableau"
+          ],
+          "predicted": [
+            "SQL",
+            "Tableau"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 845.1,
+          "warnings": []
+        },
+        {
+          "id": "neg_03",
+          "category": "negation_exclusion",
+          "expected": [
+            "Power BI",
+            "SQL"
+          ],
+          "predicted": [
+            "Power BI",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2078.8,
+          "warnings": []
+        },
+        {
+          "id": "neg_04",
+          "category": "negation_exclusion",
+          "expected": [
+            "Snowflake",
+            "dbt"
+          ],
+          "predicted": [
+            "Snowflake",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 9479.0,
+          "warnings": []
+        },
+        {
+          "id": "neg_05",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2999.9,
+          "warnings": []
+        },
+        {
+          "id": "neg_06",
+          "category": "negation_exclusion",
+          "expected": [
+            "SQL",
+            "Statistics"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "needs_review": [
+            "Statistics"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Statistics"
+          ],
+          "exact_match": false,
+          "latency_ms": 1722.5,
+          "warnings": []
+        },
+        {
+          "id": "neg_07",
+          "category": "negation_exclusion",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "BigQuery",
+            "GCP"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 907.1,
+          "warnings": []
+        },
+        {
+          "id": "neg_08",
+          "category": "negation_exclusion",
+          "expected": [
+            "Python",
+            "SQLite"
+          ],
+          "predicted": [
+            "Python",
+            "SQLite"
+          ],
+          "needs_review": [
+            "Salesforce"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 10360.5,
+          "warnings": []
+        },
+        {
+          "id": "neg_09",
+          "category": "negation_exclusion",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3261.0,
+          "warnings": []
+        },
+        {
+          "id": "neg_10",
+          "category": "negation_exclusion",
+          "expected": [
+            "Looker"
+          ],
+          "predicted": [
+            "Looker"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 10588.7,
+          "warnings": []
+        },
+        {
+          "id": "alias_01",
+          "category": "alias_and_implicit",
+          "expected": [
+            "DAX",
+            "Power BI"
+          ],
+          "predicted": [
+            "DAX",
+            "Power BI"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1037.5,
+          "warnings": []
+        },
+        {
+          "id": "alias_02",
+          "category": "alias_and_implicit",
+          "expected": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "predicted": [
+            "NumPy",
+            "Python",
+            "SciPy",
+            "Time Series"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1084.1,
+          "warnings": []
+        },
+        {
+          "id": "alias_03",
+          "category": "alias_and_implicit",
+          "expected": [
+            "BigQuery",
+            "GCP"
+          ],
+          "predicted": [
+            "BigQuery",
+            "GCP"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 923.9,
+          "warnings": []
+        },
+        {
+          "id": "alias_04",
+          "category": "alias_and_implicit",
+          "expected": [
+            "PostgreSQL",
+            "SQL"
+          ],
+          "predicted": [
+            "PostgreSQL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SQL"
+          ],
+          "exact_match": false,
+          "latency_ms": 2866.5,
+          "warnings": []
+        },
+        {
+          "id": "alias_05",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Azure",
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "predicted": [
+            "Azure Data Factory",
+            "Azure Synapse",
+            "ETL"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "Azure"
+          ],
+          "exact_match": false,
+          "latency_ms": 1332.4,
+          "warnings": []
+        },
+        {
+          "id": "alias_06",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "predicted": [
+            "Bash / Shell",
+            "Linux",
+            "Terraform"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1087.8,
+          "warnings": []
+        },
+        {
+          "id": "alias_07",
+          "category": "alias_and_implicit",
+          "expected": [
+            "LLMs / GenAI",
+            "LangChain"
+          ],
+          "predicted": [
+            "LangChain"
+          ],
+          "needs_review": [
+            "LLMs / GenAI"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "LLMs / GenAI"
+          ],
+          "exact_match": false,
+          "latency_ms": 8744.5,
+          "warnings": []
+        },
+        {
+          "id": "alias_08",
+          "category": "alias_and_implicit",
+          "expected": [
+            "SPSS",
+            "SQL",
+            "Word"
+          ],
+          "predicted": [
+            "SQL"
+          ],
+          "needs_review": [
+            "SPSS",
+            "Word"
+          ],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "SPSS",
+            "Word"
+          ],
+          "exact_match": false,
+          "latency_ms": 1169.5,
+          "warnings": []
+        },
+        {
+          "id": "alias_09",
+          "category": "alias_and_implicit",
+          "expected": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "predicted": [
+            "Google Sheets",
+            "Matplotlib"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1098.2,
+          "warnings": []
+        },
+        {
+          "id": "alias_10",
+          "category": "alias_and_implicit",
+          "expected": [
+            "AWS",
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "predicted": [
+            "AWS S3",
+            "DynamoDB",
+            "SageMaker"
+          ],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [
+            "AWS"
+          ],
+          "exact_match": false,
+          "latency_ms": 2868.6,
+          "warnings": []
+        },
+        {
+          "id": "mix_01",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "predicted": [
+            "Plotly",
+            "Streamlit"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Polars",
+            "DuckDB"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 4205.2,
+          "warnings": []
+        },
+        {
+          "id": "mix_02",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "predicted": [
+            "PostgreSQL",
+            "dbt"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Airbyte",
+            "Supabase",
+            "Metabase"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3884.0,
+          "warnings": []
+        },
+        {
+          "id": "mix_03",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Docker",
+            "Python"
+          ],
+          "predicted": [
+            "Python"
+          ],
+          "needs_review": [
+            "Docker"
+          ],
+          "unmapped": [
+            "Dagster",
+            "Prefect"
+          ],
+          "fp": [],
+          "fn": [
+            "Docker"
+          ],
+          "exact_match": false,
+          "latency_ms": 3008.1,
+          "warnings": []
+        },
+        {
+          "id": "mix_04",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "REST APIs",
+            "Rust"
+          ],
+          "predicted": [
+            "Rust"
+          ],
+          "needs_review": [
+            "REST APIs"
+          ],
+          "unmapped": [
+            "Axum",
+            "SQLx"
+          ],
+          "fp": [],
+          "fn": [
+            "REST APIs"
+          ],
+          "exact_match": false,
+          "latency_ms": 9708.0,
+          "warnings": []
+        },
+        {
+          "id": "mix_05",
+          "category": "mixed_and_unmapped",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [
+            "PyMC",
+            "ArviZ",
+            "Jupyter"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1053.7,
+          "warnings": []
+        },
+        {
+          "id": "mix_06",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Deep Learning",
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "predicted": [
+            "Deep Learning",
+            "Kubernetes",
+            "PyTorch"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Weights & Biases"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1158.2,
+          "warnings": []
+        },
+        {
+          "id": "mix_07",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Python",
+            "SQL"
+          ],
+          "predicted": [
+            "Python",
+            "SQL"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "QGIS",
+            "GeoPandas"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1252.4,
+          "warnings": []
+        },
+        {
+          "id": "mix_08",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Excel"
+          ],
+          "predicted": [
+            "Excel"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "HubSpot",
+            "Raiser's Edge"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1164.1,
+          "warnings": []
+        },
+        {
+          "id": "mix_09",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "predicted": [
+            "Elasticsearch",
+            "Redis",
+            "TypeScript"
+          ],
+          "needs_review": [],
+          "unmapped": [
+            "Next.js"
+          ],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1131.9,
+          "warnings": []
+        },
+        {
+          "id": "mix_10",
+          "category": "mixed_and_unmapped",
+          "expected": [
+            "Google Sheets",
+            "MySQL"
+          ],
+          "predicted": [
+            "MySQL"
+          ],
+          "needs_review": [
+            "Google Sheets"
+          ],
+          "unmapped": [
+            "Apache Superset"
+          ],
+          "fp": [],
+          "fn": [
+            "Google Sheets"
+          ],
+          "exact_match": false,
+          "latency_ms": 3033.3,
+          "warnings": []
+        },
+        {
+          "id": "soft_01",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1575.1,
+          "warnings": []
+        },
+        {
+          "id": "soft_02",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 12005.7,
+          "warnings": []
+        },
+        {
+          "id": "soft_03",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2846.9,
+          "warnings": []
+        },
+        {
+          "id": "soft_04",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3921.9,
+          "warnings": []
+        },
+        {
+          "id": "soft_05",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 3572.0,
+          "warnings": []
+        },
+        {
+          "id": "soft_06",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 1459.9,
+          "warnings": []
+        },
+        {
+          "id": "soft_07",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 2225.7,
+          "warnings": []
+        },
+        {
+          "id": "soft_08",
+          "category": "no_skills_or_soft",
+          "expected": [],
+          "predicted": [],
+          "needs_review": [],
+          "unmapped": [],
+          "fp": [],
+          "fn": [],
+          "exact_match": true,
+          "latency_ms": 7340.0,
+          "warnings": []
+        }
+      ]
+    }
+  }
+}
