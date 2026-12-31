@@ -1,5 +1,8 @@
 # JobLens — Job Market Intelligence Platform
 
+> **Live app:** [joblens-kp8hfwrtbappqsnvzmazjrk.streamlit.app](https://joblens-kp8hfwrtbappqsnvzmazjrk.streamlit.app/)  
+> **Eval report:** [eval/REPORT.md](eval/REPORT.md) · **Plain-English guide:** [GUIDE.md](GUIDE.md)
+
 An end-to-end workforce analytics and personalized skill-gap platform built with **Python, Pandas, SQLite, NumPy, Plotly, Streamlit**, and an optional **free-tier Gemini API** skill extractor with a **reproducible evaluation harness** and **human-in-the-loop review**.
 
 JobLens lets job seekers and career advisors choose a target career, location, work arrangement, and current skills — either manually or by pasting a resume snippet / job description — then computes **demand-weighted skill coverage** and ranks the highest-impact skills to learn next using real historical employment data.
