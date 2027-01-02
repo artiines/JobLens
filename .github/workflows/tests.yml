@@ -1,0 +1,21 @@
+name: Offline tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile Python files
+        run: python -m py_compile app.py src/ai_extractor.py src/eval_skills.py src/skill_extractor.py src/database.py src/recommendations.py src/clean_data.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

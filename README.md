@@ -130,5 +130,6 @@ JobLens/
 
 ## Data attribution & licenses
 
+- **JobLens code:** Released under the [MIT License](LICENSE) © 2027 Artur Sahakyan.
 - **Luke Barousse Data Jobs (2023):** [lukebarousse/data_jobs](https://huggingface.co/datasets/lukebarousse/data_jobs) — Apache License 2.0.
 - **LinkedIn Job Postings (2023–2024):** [arshkon/linkedin-job-postings](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) — CC BY 4.0.
